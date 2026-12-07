@@ -1,0 +1,32 @@
+Package: GeoMedDE
+Type: Package
+Title: Differential Expression Testing via the Geometric Median for scRNA-Seq
+Version: 0.1.0
+Authors@R: c(
+    person("Jiadi", "Zhu", role = c("aut", "cre"), email = "2160090406@email.szu.edu.cn"),
+    person("Yan", "Zhou", role = "aut")
+  )
+Description: Tests, for every gene, whether its expression is the same
+    between two groups of single-cell RNA sequencing cells, by comparing the
+    geometric median of the two groups instead of the mean.
+    Per-gene statistics are standardised by an estimate of their dispersion
+    derived from the asymptotic covariance of the geometric median, calibrated
+    by a wild bootstrap (Rademacher sign-flipping) in which the dispersion is
+    re-estimated in every replicate, and adjusted with the Benjamini-Hochberg
+    procedure. The bounded influence of the geometric median keeps the test
+    calibrated when the data contain atypical cells (doublets, cells with
+    ambient RNA, stressed or dying cells), which behave gene by gene as
+    outliers.
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports:
+    stats,
+    Gmedian
+Suggests:
+    testthat (>= 3.0.0),
+    edgeR
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+URL: https://github.com/FocusPaka/GeoMedDE
+BugReports: https://github.com/FocusPaka/GeoMedDE/issues
